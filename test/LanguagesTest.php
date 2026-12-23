@@ -113,6 +113,11 @@ class LanguagesTest extends TestCase
         $this->assertEquals('fr', Languages::getPart1(null, 'fr'));
     }
 
+    public function testGetPart1WithDefaultForLanguageWithoutPart1()
+    {
+        $this->assertEquals('mul', Languages::getPart1('mul', 'mul'));
+    }
+
     public function testGetPart2t()
     {
         $this->assertEquals('fra', Languages::getPart2t('fre'));

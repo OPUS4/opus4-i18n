@@ -618,20 +618,22 @@ class Languages
         return $index !== false ? self::createLanguage($index, $languages[$index]) : null;
     }
 
-    /**
-     * TODO fallback if part1 does not exist?
-     */
     public static function getPart1(?string $code, ?string $default = null): ?string
     {
         if ($code === null) {
             return $default;
         }
         $language = self::getLanguage($code);
-        return $language !== null ? $language->getPart1() : $default;
+        if (null !== $language) {
+            $part1 = $language->getPart1();
+        } else {
+            $part1 = "";
+        }
+        return $part1 !== "" ? $part1 : $default;
     }
 
     /**
-     * TODO fallback if part2_b does not exist?
+     * TODO Can there be a language without part2b?
      */
     public static function getPart2b(?string $code, ?string $default = null): ?string
     {
@@ -639,11 +641,16 @@ class Languages
             return $default;
         }
         $language = self::getLanguage($code);
-        return $language !== null ? $language->getPart2b() : $default;
+        if (null !== $language) {
+            $part2b = $language->getPart2b();
+        } else {
+            $part2b = "";
+        }
+        return $part2b !== "" ? $part2b : $default;
     }
 
     /**
-     * TODO fallback if part2_t does not exist?
+     * TODO Can there be a language without part2t?
      */
     public static function getPart2t(?string $code, ?string $default = null): ?string
     {
@@ -651,7 +658,12 @@ class Languages
             return $default;
         }
         $language = self::getLanguage($code);
-        return $language !== null ? $language->getPart2t() : $default;
+        if (null !== $language) {
+            $part2t = $language->getPart2t();
+        } else {
+            $part2t = "";
+        }
+        return $part2t !== "" ? $part2t : $default;
     }
 
     protected static function getLanguageList(): array
